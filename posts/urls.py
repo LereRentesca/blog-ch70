@@ -4,12 +4,17 @@ from .views import (
     PostDetailView,
     PostCreateView,
     PostUpdateView,
-    PostDeleteView
+    PostDeleteView,
+    PostArchivedListView,
+    PostDraftListView,
+    PostView
 )
 
 urlpatterns = [
     path("list/", PostListView.as_view(), name="post_list"),
-    path("<int:pk>/", PostDetailView.as_view(), name="post_detail"),
+    path("drafts/", PostDraftListView.as_view(), name="post_drafts"),
+    path("archived/", PostArchivedListView.as_view(), name="post_archived"),
+    path("<int:pk>/", PostView.as_view(), name="post_detail"),
     path("new/", PostCreateView.as_view(), name="post_new"),
     path("edit/<int:pk>/", PostUpdateView.as_view(), name="post_edit"),
     path("delete/<int:pk>/", PostDeleteView.as_view(), name="post_delete"),
